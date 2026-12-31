@@ -1,0 +1,37 @@
+GUÍA PARA INSTALAR EL SISTEMA SIGO EN OTRO EQUIPO
+
+Este repositorio contiene el código fuente y el esquema limpio de base de datos necesario para ejecutar el sistema de manera local (sin datos personales).
+
+REQUISITOS PREVIOS:
+1. Instalar Node.js (https://nodejs.org/).
+2. Instalar XAMPP o un servidor MySQL compatible (https://www.apachefriends.org/).
+
+PASOS PARA LA CONFIGURACIÓN:
+
+--- PASO 1: BASE DE DATOS (MySQL / XAMPP) ---
+1. Inicia el servicio de MySQL (y Apache si usarás phpMyAdmin).
+2. Entra a phpMyAdmin (http://localhost/phpmyadmin) o a tu cliente MySQL.
+3. Crea una nueva base de datos llamada: proyecto
+4. Selecciona la base de datos "proyecto", ve a la pestaña "Importar".
+5. Selecciona el archivo "server/database.sql" (esquema limpio con roles y usuario inicial genérico).
+6. Ejecuta la importación.
+
+--- PASO 2: VARIABLES DE ENTORNO ---
+1. Dentro de la carpeta "server/", copia ".env.example" como ".env".
+2. Ajusta DB_HOST, DB_USER, DB_PASSWORD y DB_NAME según tu configuración local de MySQL (por defecto: localhost, root, sin contraseña, proyecto).
+
+--- PASO 3: DEPENDENCIAS DEL SISTEMA ---
+1. Abre una terminal en la carpeta raíz del proyecto.
+2. Ejecuta: npm install
+3. Entra a la carpeta server: cd server
+4. Ejecuta: npm install
+
+--- PASO 4: DATOS DE PRUEBA (OPCIONAL) ---
+Si deseas cargar datos ficticios de demostración, ejecuta desde la carpeta "server/":
+- node scripts/restore_db.js
+- node scripts/seed_empresas.js
+
+--- PASO 5: INICIAR EL SISTEMA ---
+1. En la carpeta raíz del proyecto, ejecuta: iniciar_sistema.bat
+   (O inicia manualmente "node server/server.js" y "npm run dev" en terminales separadas.)
+2. Abre la URL local indicada por Vite en tu navegador.
