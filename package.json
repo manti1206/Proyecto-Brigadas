@@ -1,12 +1,24 @@
 {
   "name": "proyecto-brigadas",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Sistema de Gestión Operativa (SIGO / CVMSGI) para pequeña minería y plantas con React, Express y MySQL",
+  "license": "MIT",
+  "author": "manti1206",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/manti1206/Proyecto-Brigadas.git"
+  },
+  "homepage": "https://github.com/manti1206/Proyecto-Brigadas#readme",
+  "bugs": {
+    "url": "https://github.com/manti1206/Proyecto-Brigadas/issues"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
+    "check": "npm run lint && npm run build",
     "preview": "vite preview"
   },
   "dependencies": {

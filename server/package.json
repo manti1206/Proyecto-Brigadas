@@ -1,16 +1,21 @@
 {
-  "name": "server",
+  "name": "proyecto-brigadas-server",
   "version": "1.0.0",
-  "description": "",
+  "description": "API REST para el Sistema de Gestión Operativa (SIGO / CVMSGI)",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node scripts/smoke_check.js",
     "start": "node server.js",
     "seed:demo": "node scripts/seed_demo.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/manti1206/Proyecto-Brigadas.git",
+    "directory": "server"
+  },
+  "keywords": ["sigo", "express", "mysql", "api"],
+  "author": "manti1206",
+  "license": "MIT",
   "type": "commonjs",
   "dependencies": {
     "cors": "^2.8.6",

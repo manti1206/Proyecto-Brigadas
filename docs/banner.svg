@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-label="Proyecto Brigadas - SIGO CVMSGI">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="280" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="280" rx="20" fill="url(#grid)"/>
+  <circle cx="1060" cy="60" r="140" fill="#f59e0b" fill-opacity="0.08"/>
+  <circle cx="1100" cy="240" r="120" fill="#10b981" fill-opacity="0.12"/>
+
+  <!-- Icon badge -->
+  <g transform="translate(76, 86)">
+    <rect width="108" height="108" rx="24" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.5" stroke-width="2"/>
+    <path d="M24 72L44 30L58 56L70 40L84 72Z" fill="none" stroke="url(#gold)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="54" cy="86" r="5" fill="#10b981"/>
+  </g>
+
+  <!-- Title -->
+  <text x="218" y="132" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="54" font-weight="900" fill="#ffffff" letter-spacing="-1">
+    Proyecto <tspan fill="#f59e0b">Brigadas</tspan>
+  </text>
+  <text x="220" y="170" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" font-weight="600" fill="#cbd5e1">
+    SIGO · Sistema de Gestión Operativa Minera (CVMSGI)
+  </text>
+
+  <!-- Tech pills -->
+  <g transform="translate(220, 198)" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="700">
+    <rect width="94" height="28" rx="14" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-opacity="0.45"/>
+    <text x="47" y="19" text-anchor="middle" fill="#fde68a">React 19</text>
+
+    <rect x="106" width="76" height="28" rx="14" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="144" y="19" text-anchor="middle" fill="#bae6fd">Vite 8</text>
+
+    <rect x="194" width="104" height="28" rx="14" fill="#2dd4bf" fill-opacity="0.16" stroke="#2dd4bf" stroke-opacity="0.45"/>
+    <text x="246" y="19" text-anchor="middle" fill="#99f6e4">Tailwind v4</text>
+
+    <rect x="310" width="100" height="28" rx="14" fill="#a78bfa" fill-opacity="0.16" stroke="#a78bfa" stroke-opacity="0.45"/>
+    <text x="360" y="19" text-anchor="middle" fill="#ddd6fe">Express 5</text>
+
+    <rect x="422" width="84" height="28" rx="14" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-opacity="0.5"/>
+    <text x="464" y="19" text-anchor="middle" fill="#a7f3d0">MySQL</text>
+  </g>
+</svg>

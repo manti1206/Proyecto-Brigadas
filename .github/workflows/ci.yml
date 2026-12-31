@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  frontend:
+    name: Frontend (Lint, Build & Demo Smoke)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Smoke test demo fallback
+        run: node --input-type=module -e "import { handleDemoRequest } from './src/services/demoFallback.js'; for (const p of ['/areas','/sectores','/empresas','/controladores','/plantas','/oro','/recepcion-planta','/insumos','/movimientos','/combustible','/inspecciones','/fichas','/recaudacion-historico','/auditoria']) { const r = handleDemoRequest('GET', p); if (!r.success) throw new Error('FAIL ' + p); } console.log('DEMO_SMOKE_OK');"
+
+  backend:
+    name: Backend (Syntax & Express Routes)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run backend smoke tests
+        run: npm test
