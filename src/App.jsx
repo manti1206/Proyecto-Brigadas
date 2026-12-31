@@ -50,7 +50,7 @@ export default function App() {
     };
   }, []);
 
-  const { db, loading, connected, refreshSlices } = useSigoData(showToast);
+  const { db, loading, connectionMode, refreshSlices } = useSigoData(showToast);
 
   return (
     <div className="flex h-screen bg-slate-50 font-sans text-slate-800 overflow-hidden print:bg-white">
@@ -68,8 +68,23 @@ export default function App() {
             {TAB_TITLES[activeTab] || activeTab}
           </h2>
           <div className="text-sm font-medium text-slate-500 bg-slate-100 px-3 py-1 rounded-full flex items-center gap-2">
-            <Database size={14} className={connected ? 'text-emerald-500' : 'text-red-500'} />
-            {loading ? 'Conectando...' : connected ? 'DB Conectada (MySQL)' : 'Sin conexión a API'}
+            <Database
+              size={14}
+              className={
+                connectionMode === 'mysql'
+                  ? 'text-emerald-500'
+                  : connectionMode === 'demo'
+                    ? 'text-amber-500'
+                    : 'text-red-500'
+              }
+            />
+            {loading
+              ? 'Conectando...'
+              : connectionMode === 'mysql'
+                ? 'DB Conectada (MySQL)'
+                : connectionMode === 'demo'
+                  ? 'Modo Demo (Datos Ficticios)'
+                  : 'Sin conexión a API'}
           </div>
         </header>
 

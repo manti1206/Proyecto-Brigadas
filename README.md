@@ -104,11 +104,13 @@ Proyecto Brigadas/
    npm install
    cd server && npm install
    ```
-4. **Datos ficticios de demostración (opcional):** desde `server/`, puedes ejecutar:
-   ```bash
-   node scripts/restore_db.js
-   node scripts/seed_empresas.js
-   ```
+4. **Datos ficticios de demostración (opcional):**
+   - **En MySQL:** desde `server/`, ejecuta:
+     ```bash
+     npm run seed:demo
+     ```
+     *(o importa `server/seed_demo.sql` directamente en phpMyAdmin después de `server/database.sql`).*
+   - **Sin MySQL (Modo Demo automático):** si ejecutas solo `npm run dev` sin MySQL encendido, la aplicación activa automáticamente el **Modo Demo (Datos Ficticios)** en memoria para explorar y probar todas las vistas y formularios.
 5. **Ejecutar el sistema:** abre `iniciar_sistema.bat`, o inicia ambos procesos por separado:
    ```bash
    node server/server.js
